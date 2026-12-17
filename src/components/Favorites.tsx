@@ -1,5 +1,5 @@
 import { favoriteGame } from "@/data/games";
-import { CoverImage, GameLink } from "./GameCover";
+import { COVER_VERSION, CoverImage, GameLink } from "./GameCover";
 import { Section } from "./Section";
 import { ScrollCue } from "./ScrollCue";
 
@@ -10,15 +10,25 @@ export function Favorites() {
         Favorites
       </h2>
 
-      <div className="mt-8 w-full max-w-[374px]">
+      <div className="mt-8 w-full max-w-[374px] sm:max-w-none">
         <GameLink game={favoriteGame}>
-          <CoverImage
-            game={favoriteGame}
-            width={748}
-            height={828}
-            sizes="(min-width: 440px) 374px, calc(100vw - 48px)"
-            className="aspect-[748/828] w-full rounded-[10px] object-cover outline-1 -outline-offset-1 outline-black/10"
-          />
+          {/* 휴대폰은 세로 표지, 그보다 넓으면 같은 키 아트를 가로로 자른 파일 */}
+          <picture>
+            <source
+              media="(min-width: 640px)"
+              srcSet={[980, 1960].map((w) => `/games/${favoriteGame.cover}-wide-${w}.webp?v=${COVER_VERSION} ${w}w`).join(", ")}
+              sizes="(min-width: 1076px) 980px, calc(100vw - 96px)"
+              width={980}
+              height={460}
+            />
+            <CoverImage
+              game={favoriteGame}
+              width={748}
+              height={828}
+              sizes="(min-width: 440px) 374px, calc(100vw - 48px)"
+              className="aspect-[748/828] w-full rounded-[10px] object-cover outline-1 -outline-offset-1 outline-black/25 sm:aspect-[980/460]"
+            />
+          </picture>
         </GameLink>
       </div>
 
