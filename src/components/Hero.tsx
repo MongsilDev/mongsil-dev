@@ -57,12 +57,12 @@ export function Hero() {
       </p>
 
       <div
-        className="rise mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:h-[300px] sm:grid-cols-3 sm:gap-4"
+        className="rise mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:h-[300px] sm:grid-cols-3 sm:gap-4"
         style={{ animationDelay: "320ms" }}
       >
         <a href="#work" className={`${tile} col-span-2 sm:col-span-1`}>
           <span className={label}>Work</span>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[17px] font-semibold tracking-[-0.01em] sm:mt-auto sm:flex-col sm:gap-y-1.5 sm:text-[21px]">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[17px] font-semibold tracking-[-0.01em] sm:flex-col sm:gap-y-1.5 sm:text-[21px]">
             {[...projects, ...repos].map((p) => (
               <li key={p.name}>{p.name}</li>
             ))}
@@ -71,13 +71,13 @@ export function Hero() {
 
         <a href="#play" className={tile}>
           <span className={label}>Play</span>
-          <p className="mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums">
+          <p className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums">
             {lead.hours}
             <span className="ml-1.5 text-[0.4em] tracking-normal">hours</span>
           </p>
           <p className="mt-1 text-[13px] text-fg-muted">{lead.name}</p>
-          <div aria-hidden="true" className="mt-auto flex gap-1.5 pt-4">
-            {games.map((g, i) => (
+          <div aria-hidden="true" className="mt-4 flex gap-2">
+            {games.slice(0, 4).map((g) => (
               <CoverImage
                 key={g.cover}
                 game={g}
@@ -85,7 +85,7 @@ export function Hero() {
                 height={600}
                 sizes="64px"
                 eager
-                className={`aspect-[2/3] min-w-0 flex-1 rounded-[6px] object-cover ${i > 3 ? "hidden sm:block" : ""}`}
+                className="aspect-[2/3] min-w-0 flex-1 rounded-[6px] object-cover"
               />
             ))}
           </div>
