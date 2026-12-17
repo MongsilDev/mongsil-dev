@@ -35,16 +35,18 @@ export const games: Game[] = played.map((g) => {
 export const steamProfile = "https://steamcommunity.com/id/MongsilDev";
 
 // Discord 프로필 보드 위젯 기준, 공개 API가 없어 수동 동기화
-// cover는 public/games 파일명에서 -폭.webp 앞부분, 원본은 Steam 라이브러리 세로 표지, tarkov만 배너를 잘라낸 hero capsule
+// cover는 public/games 파일명에서 -폭.webp 앞부분, 원본은 Steam 라이브러리 세로 표지, tarkov는 배너를 잘라낸 hero capsule
+// endfield 대표 표지는 공식 사이트 1.7 버전 키 아트(official-v4/_next/static/media/kv_v1d7.0ccab92e.jpg)에서 잘라냄
 export type FavoriteGame = {
   name: string;
   cover: string;
   site: string;
 };
 
-export const favoriteGame: FavoriteGame = { name: "Escape from Tarkov", cover: "tarkov", site: "https://www.escapefromtarkov.com/" };
+export const favoriteGame: FavoriteGame = { name: "Arknights: Endfield", cover: "endfield", site: "https://endfield.gryphline.com/" };
 
 export const likedGames: FavoriteGame[] = [
+  { name: "Escape from Tarkov", cover: "tarkov", site: "https://www.escapefromtarkov.com/" },
   { name: "WARDOGS", cover: "wardogs", site: "https://www.wardogs.com/" },
   { name: "Call of Duty: Modern Warfare III", cover: "mw3", site: "https://www.callofduty.com/modernwarfare3" },
   { name: "Ready or Not", cover: "readyornot", site: "https://voidinteractive.net/" },
@@ -56,6 +58,5 @@ export const likedGames: FavoriteGame[] = [
 ];
 
 export const currentGames: FavoriteGame[] = [
-  { name: "Arknights: Endfield", cover: "endfield", site: "https://endfield.gryphline.com/" },
   { name: "Neverness to Everness", cover: "nte", site: "https://nte.perfectworld.com/" },
 ];

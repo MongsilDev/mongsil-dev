@@ -20,7 +20,7 @@ export function Favorites() {
                 width={748}
                 height={828}
                 sizes="(min-width: 1024px) 275px, 208px"
-                className="aspect-[748/828] w-full rounded-[10px] object-cover"
+                className="aspect-[748/828] w-full rounded-[10px] object-cover outline-1 -outline-offset-1 outline-black/10"
               />
             </GameLink>
           </div>
