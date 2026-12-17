@@ -100,7 +100,7 @@ export function Hero() {
             eager
             className="absolute inset-0 size-full object-cover"
           />
-          <span className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent px-5 pt-5 pb-10 text-[13px] text-[#f5f5f7] sm:px-6 sm:pt-6">
+          <span className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/80 via-black/65 via-60% to-transparent px-5 pt-5 pb-10 text-[13px] text-[#f5f5f7] sm:px-6 sm:pt-6">
             Favorites
           </span>
         </a>
