@@ -60,7 +60,7 @@ export function Cover({ game, sizes = "96px" }: { game: CoverGame; sizes?: strin
         width={400}
         height={600}
         sizes={sizes}
-        className="aspect-[2/3] w-full rounded-[10px] object-cover"
+        className="aspect-[2/3] w-full rounded-[10px] object-cover outline-1 -outline-offset-1 outline-black/10"
       />
     </GameLink>
   );

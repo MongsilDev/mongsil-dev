@@ -1,5 +1,5 @@
-import { currentGames, favoriteGame, likedGames } from "@/data/games";
-import { Cover, CoverImage, GameLink } from "./GameCover";
+import { favoriteGame } from "@/data/games";
+import { COVER_VERSION, CoverImage, GameLink } from "./GameCover";
 import { Section } from "./Section";
 import { ScrollCue } from "./ScrollCue";
 
@@ -10,54 +10,29 @@ export function Favorites() {
         Favorites
       </h2>
 
-      <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:gap-10">
-        <div className="shrink-0 lg:w-[275px]">
-          <Label>Favorite</Label>
-          <div className="w-52 lg:w-full">
-            <GameLink game={favoriteGame}>
-              <CoverImage
-                game={favoriteGame}
-                width={748}
-                height={828}
-                sizes="(min-width: 1024px) 275px, 208px"
-                className="aspect-[748/828] w-full rounded-[10px] object-cover"
-              />
-            </GameLink>
-          </div>
-        </div>
-
-        <div className="lg:w-24">
-          <Label>Now playing</Label>
-          <ul className="grid grid-cols-4 gap-4 lg:grid-cols-1">
-            {currentGames.map((g) => (
-              <li key={g.cover}>
-                <Cover game={g} />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="min-w-0 lg:w-[432px]">
-          <Label>Liked</Label>
-          <ul className="grid grid-cols-4 gap-4">
-            {likedGames.map((g) => (
-              <li key={g.cover}>
-                <Cover game={g} />
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="mt-8 w-full max-w-[374px] sm:max-w-none">
+        <GameLink game={favoriteGame}>
+          {/* 휴대폰은 세로 표지, 그보다 넓으면 같은 키 아트를 가로로 자른 파일 */}
+          <picture>
+            <source
+              media="(min-width: 640px)"
+              srcSet={[980, 1960].map((w) => `/games/${favoriteGame.cover}-wide-${w}.webp?v=${COVER_VERSION} ${w}w`).join(", ")}
+              sizes="(min-width: 1076px) 980px, calc(100vw - 96px)"
+              width={980}
+              height={460}
+            />
+            <CoverImage
+              game={favoriteGame}
+              width={748}
+              height={828}
+              sizes="(min-width: 440px) 374px, calc(100vw - 48px)"
+              className="aspect-[748/828] w-full rounded-[10px] object-cover outline-1 -outline-offset-1 outline-black/25 sm:aspect-[980/460]"
+            />
+          </picture>
+        </GameLink>
       </div>
 
       <ScrollCue href="#setup" label="Setup" />
     </Section>
-  );
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="mb-4 whitespace-nowrap border-b border-hairline pb-3 text-[14px] text-fg-muted">
-      {children}
-    </h3>
   );
 }
