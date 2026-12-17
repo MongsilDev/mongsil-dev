@@ -24,12 +24,14 @@ export function CoverImage({
   height,
   sizes,
   className,
+  eager = false,
 }: {
   game: CoverGame;
   width: number;
   height: number;
   sizes: string;
   className: string;
+  eager?: boolean;
 }) {
   const src = (w: number) => `/games/${game.cover}-${w}.webp?v=${COVER_VERSION}`;
   const widths = [Math.floor(width / 4), width / 2, width];
@@ -43,7 +45,7 @@ export function CoverImage({
       title={game.name}
       width={width}
       height={height}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       className={className}
     />
