@@ -14,7 +14,7 @@ export function Hero() {
   const [lead] = games;
 
   return (
-    <Section id="top" className="pt-20 pb-16 text-center">
+    <Section id="top" className="pt-14 pb-16 text-center sm:pt-20">
       <p className="rise flex items-center justify-center gap-2 text-[14px] text-fg-muted">
         <Dot live />
         <LiveStatus />
@@ -57,7 +57,7 @@ export function Hero() {
       </p>
 
       <div
-        className="rise mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:h-[300px] sm:grid-cols-3 sm:gap-4"
+        className="rise mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:min-h-[300px] sm:grid-cols-3 sm:gap-4"
         style={{ animationDelay: "320ms" }}
       >
         <a href="#work" className={`${tile} col-span-2 sm:col-span-1`}>
@@ -71,9 +71,9 @@ export function Hero() {
 
         <a href="#play" className={tile}>
           <span className={label}>Play</span>
-          <p className="mt-3 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums">
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-1.5 text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums">
             {lead.hours}
-            <span className="ml-1.5 text-[0.4em] tracking-normal">hours</span>
+            <span className="text-[0.4em] tracking-normal">hours</span>
           </p>
           <p className="mt-1 text-[13px] text-fg-muted">{lead.name}</p>
           <div aria-hidden="true" className="mt-4 flex gap-2">
