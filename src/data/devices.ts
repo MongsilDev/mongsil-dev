@@ -13,9 +13,9 @@ export const devices: Device[] = [
   },
   { name: "Mac mini", spec: "M6, 16GB memory, 256GB storage", href: "https://support.apple.com/en-us/128108" },
   {
-    name: "Venom 87 HE",
-    spec: "UR Ice Extreme switches, FBB SFC 1990 keycaps",
-    href: "https://geon.works/products/venom-tkl-he-pcb",
+    name: "G Pro X2 Rapid",
+    spec: "KS-20 POM switches, rapid trigger, 8 kHz polling",
+    href: "https://www.logitechg.com/en-us/shop/p/pro-x2-rapid",
   },
   {
     name: "G Pro X3 Superstrike",
